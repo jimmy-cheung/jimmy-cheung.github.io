@@ -752,6 +752,25 @@ h2 span {
   background: var(--panel);
 }
 
+.blog-post-link {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.blog-post-link h3 {
+  transition: color .18s ease-out;
+}
+
+.blog-post-link:hover h3 {
+  color: var(--grey);
+}
+
 .blog-status {
   color: var(--grey);
   text-transform: uppercase;
@@ -767,7 +786,8 @@ h2 span {
 }
 
 .blog-empty div > p:last-child,
-.blog-post div > p:last-child {
+.blog-post div > p:last-child,
+.blog-post-link p:last-of-type {
   max-width: 520px;
   color: var(--grey);
   font-size: 15px;
@@ -776,6 +796,81 @@ h2 span {
 
 .blog-date {
   justify-self: end;
+}
+
+.blog-read-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 17px;
+  color: var(--dim);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  transition: color .18s ease-out, gap .18s ease-out;
+}
+
+.blog-post-link:hover .blog-read-link {
+  gap: 8px;
+  color: var(--white);
+}
+
+.blog-article {
+  max-width: 760px;
+}
+
+.blog-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 62px;
+  padding: 0;
+  border: 0;
+  color: var(--grey);
+  background: transparent;
+  font-size: 13px;
+  transition: color .18s ease-out, gap .18s ease-out;
+}
+
+.blog-back:hover {
+  gap: 11px;
+  color: var(--white);
+}
+
+.blog-article h2 {
+  margin-top: 24px;
+  color: var(--white);
+  font-size: clamp(42px, 7vw, 78px);
+  font-weight: 500;
+  line-height: .98;
+  letter-spacing: -.065em;
+}
+
+.article-meta {
+  display: flex;
+  gap: 18px;
+  margin-top: 28px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid var(--line);
+  color: var(--dim);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+}
+
+.article-content {
+  display: grid;
+  gap: 23px;
+  padding-top: 34px;
+}
+
+.article-content p {
+  color: #b2b2ad;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.article-content p:first-child {
+  color: var(--white);
+  font-size: 21px;
 }
 
 .links-list a,

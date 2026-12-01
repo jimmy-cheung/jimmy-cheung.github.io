@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Copy, FolderKanban, House, Link2, Mail, Menu, NotebookPen, UserRound, X } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Copy, FolderKanban, House, Link2, Mail, Menu, NotebookPen, UserRound, X } from 'lucide-react'
 import { posts } from './posts'
 import './App.css'
 
@@ -44,12 +44,18 @@ function getPageFromUrl(): Page {
   return pages.some((page) => page.id === candidate) ? candidate : 'home'
 }
 
+function getBlogSlugFromUrl(): string | null {
+  const [section, slug] = window.location.pathname.split('/').filter(Boolean)
+  return section === 'blog' && posts.some((post) => post.slug === slug) ? slug : null
+}
+
 function getPathForPage(page: Page): string {
   return page === 'home' ? '/' : `/${page}`
 }
 
 function App() {
   const [page, setPage] = useState<Page>(getPageFromUrl)
+  const [blogSlug, setBlogSlug] = useState<string | null>(getBlogSlugFromUrl)
   const [menuOpen, setMenuOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const [buildingYears, setBuildingYears] = useState(() => (Date.now() - buildingStart) / millisecondsPerYear)
@@ -64,11 +70,13 @@ function App() {
 
   useEffect(() => {
     const initialPage = getPageFromUrl()
-    window.history.replaceState({ page: initialPage }, '', `${getPathForPage(initialPage)}${window.location.search}`)
+    const initialSlug = getBlogSlugFromUrl()
+    const initialPath = initialSlug ? `/blog/${initialSlug}` : getPathForPage(initialPage)
+    window.history.replaceState({ page: initialPage, blogSlug: initialSlug }, '', `${initialPath}${window.location.search}`)
 
-    const handlePopState = (event: PopStateEvent) => {
-      const nextPage = event.state?.page as Page | undefined
-      setPage(pages.some((item) => item.id === nextPage) ? nextPage! : getPageFromUrl())
+    const handlePopState = () => {
+      setPage(getPageFromUrl())
+      setBlogSlug(getBlogSlugFromUrl())
     }
 
     window.addEventListener('popstate', handlePopState)
@@ -76,11 +84,21 @@ function App() {
   }, [])
 
   const navigate = (nextPage: Page) => {
-    window.history.pushState({ page: nextPage }, '', `${getPathForPage(nextPage)}${window.location.search}`)
+    window.history.pushState({ page: nextPage, blogSlug: null }, '', `${getPathForPage(nextPage)}${window.location.search}`)
     setPage(nextPage)
+    setBlogSlug(null)
     setMenuOpen(false)
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
+
+  const navigateToPost = (slug: string) => {
+    window.history.pushState({ page: 'blog', blogSlug: slug }, '', `/blog/${slug}${window.location.search}`)
+    setPage('blog')
+    setBlogSlug(slug)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+
+  const activePost = posts.find((post) => post.slug === blogSlug)
 
   const copyEmail = async () => {
     await navigator.clipboard.writeText('jimmyyycheung@gamil.com')
@@ -191,37 +209,57 @@ function App() {
 
             {page === 'blog' && (
               <section className="page blog-page">
-                <p className="eyebrow">Notes &amp; field logs</p>
-                <h2>Building<br /><span>in public.</span></h2>
-                <div className="blog-intro">
-                  <p>Thoughts on code, products, learning, and the process of shipping while young.</p>
-                  <span>2026</span>
-                </div>
-                <div className="blog-list">
-                  {posts.length === 0 ? (
-                    <article className="blog-empty">
-                      <span className="blog-index">00</span>
-                      <div>
-                        <p className="blog-status">FIRST ENTRY PENDING</p>
-                        <h3>Notes are coming soon.</h3>
-                        <p>Build logs, lessons, experiments, and selected ideas will be published here.</p>
-                      </div>
-                      <span className="blog-date">SOON</span>
-                    </article>
-                  ) : (
-                    posts.map((post, index) => (
-                      <article className="blog-post" key={post.slug}>
-                        <span className="blog-index">{String(index + 1).padStart(2, '0')}</span>
-                        <div>
-                          <p className="blog-status">{post.tags.join(' · ')}</p>
-                          <h3>{post.title}</h3>
-                          <p>{post.summary}</p>
-                        </div>
-                        <time className="blog-date">{post.date}</time>
-                      </article>
-                    ))
-                  )}
-                </div>
+                {activePost ? (
+                  <article className="blog-article">
+                    <button className="blog-back" onClick={() => navigate('blog')}>
+                      <ArrowLeft size={14} /> All posts
+                    </button>
+                    <p className="eyebrow">Field note / {activePost.tags.join(' · ')}</p>
+                    <h2>{activePost.title}</h2>
+                    <div className="article-meta">
+                      <span>Jimmy Cheung</span>
+                      <time>{activePost.date}</time>
+                    </div>
+                    <div className="article-content">
+                      {activePost.content.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                    </div>
+                  </article>
+                ) : (
+                  <>
+                    <p className="eyebrow">Notes &amp; field logs</p>
+                    <h2>Building<br /><span>in public.</span></h2>
+                    <div className="blog-intro">
+                      <p>Thoughts on code, products, learning, and the process of shipping while young.</p>
+                      <span>{posts[0]?.date.slice(-4) ?? 'FIELD NOTES'}</span>
+                    </div>
+                    <div className="blog-list">
+                      {posts.length === 0 ? (
+                        <article className="blog-empty">
+                          <span className="blog-index">00</span>
+                          <div>
+                            <p className="blog-status">FIRST ENTRY PENDING</p>
+                            <h3>Notes are coming soon.</h3>
+                            <p>Build logs, lessons, experiments, and selected ideas will be published here.</p>
+                          </div>
+                          <span className="blog-date">SOON</span>
+                        </article>
+                      ) : (
+                        posts.map((post, index) => (
+                          <article className="blog-post" key={post.slug}>
+                            <span className="blog-index">{String(index + 1).padStart(2, '0')}</span>
+                            <button className="blog-post-link" onClick={() => navigateToPost(post.slug)}>
+                              <p className="blog-status">{post.tags.join(' · ')}</p>
+                              <h3>{post.title}</h3>
+                              <p>{post.summary}</p>
+                              <span className="blog-read-link">Read entry <ArrowUpRight size={13} /></span>
+                            </button>
+                            <time className="blog-date">{post.date}</time>
+                          </article>
+                        ))
+                      )}
+                    </div>
+                  </>
+                )}
               </section>
             )}
 

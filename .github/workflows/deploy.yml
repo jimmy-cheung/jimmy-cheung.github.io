@@ -36,12 +36,8 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Add SPA route fallback
-        run: |
-          cp dist/index.html dist/404.html
-          mkdir -p dist/blog
-          cp dist/index.html dist/blog/index.html
-          sed -i 's#="./assets/#="/assets/#g' dist/blog/index.html
+      - name: Generate static page routes
+        run: node scripts/generate-blog-routes.mjs
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
