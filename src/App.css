@@ -62,33 +62,55 @@ button,
 
 .desktop-nav {
   display: flex;
-  gap: 4px;
+  gap: 0;
   margin-left: 100px;
-  padding: 4px;
-  border: 1px solid rgba(63, 63, 70, .72);
-  border-radius: 12px;
-  background: rgba(17, 17, 19, .78);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 10px 24px rgba(0, 0, 0, .2);
+  padding: 5px;
+  border: 1px solid rgba(82, 82, 91, .55);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(28, 28, 31, .96), rgba(11, 11, 12, .96));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 12px 30px rgba(0, 0, 0, .42), 0 2px 5px rgba(0, 0, 0, .45);
 }
 
 .desktop-nav button,
 .header-mail,
 .site-footer button {
+  position: relative;
+  z-index: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0;
-  width: 34px;
-  height: 30px;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 32px;
   padding: 0;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: 9px;
   color: var(--grey);
   background: transparent;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: .01em;
-  transition: width .28s cubic-bezier(.22, 1, .36, 1), gap .28s ease, padding .28s ease, transform .18s ease, color .18s ease, border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+  transition: color .28s ease, transform .32s cubic-bezier(.2, .8, .2, 1);
+}
+
+.desktop-nav button::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 36px;
+  border: 1px solid rgba(244, 244, 245, 0);
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .045));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 4px 12px rgba(0, 0, 0, .2);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    width .52s cubic-bezier(.16, 1, .3, 1),
+    opacity .3s ease,
+    border-color .3s ease,
+    box-shadow .4s ease;
 }
 
 .desktop-nav button:hover,
@@ -98,35 +120,52 @@ button,
 }
 
 .desktop-nav button span {
-  display: block;
+  position: absolute;
+  left: 28px;
+  top: 50%;
   max-width: 0;
   overflow: hidden;
   white-space: nowrap;
   opacity: 0;
-  transform: translateX(-4px);
-  transition: max-width .24s cubic-bezier(.22, 1, .36, 1), opacity .16s ease, transform .24s ease;
+  transform: translate(-5px, -50%);
+  pointer-events: none;
+  transition:
+    max-width .48s cubic-bezier(.16, 1, .3, 1),
+    opacity .35s ease .06s,
+    transform .48s cubic-bezier(.16, 1, .3, 1);
 }
 
-.desktop-nav button:hover {
-  width: 88px;
-  gap: 7px;
-  padding: 0 10px;
+.desktop-nav button:hover,
+.desktop-nav button:focus-visible {
+  z-index: 2;
+  color: var(--white);
   transform: translateY(-1px);
-  border-color: rgba(244, 244, 245, .12);
-  background: rgba(244, 244, 245, .08);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
 }
 
-.desktop-nav button:hover span {
-  max-width: 56px;
+.desktop-nav button:hover::before,
+.desktop-nav button:focus-visible::before {
+  width: 98px;
+  border-color: rgba(244, 244, 245, .16);
   opacity: 1;
-  transform: translateX(0);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 8px 20px rgba(0, 0, 0, .38), 0 0 18px rgba(244, 244, 245, .045);
+}
+
+.desktop-nav button:hover span,
+.desktop-nav button:focus-visible span {
+  max-width: 66px;
+  opacity: 1;
+  transform: translate(1px, -50%);
 }
 
 .desktop-nav button.active {
-  border-color: rgba(244, 244, 245, .18);
-  background: rgba(244, 244, 245, .13);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 0 14px rgba(244, 244, 245, .07);
+  color: var(--white);
+}
+
+.desktop-nav button.active:not(:hover):not(:focus-visible)::before {
+  border-color: rgba(244, 244, 245, .08);
+  background: rgba(244, 244, 245, .1);
+  opacity: 1;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 2px 8px rgba(0, 0, 0, .25);
 }
 
 .menu-toggle {
@@ -978,6 +1017,7 @@ h2 span {
 
   .desktop-nav button {
     justify-content: flex-start;
+    flex: 0 0 auto;
     width: 100%;
     height: auto;
     gap: 9px;
@@ -986,6 +1026,19 @@ h2 span {
     opacity: 0;
     transform: translateX(10px);
     transition: opacity .2s ease, transform .28s cubic-bezier(.22, 1, .36, 1), background-color .18s ease;
+  }
+
+  .desktop-nav button::before {
+    display: none;
+  }
+
+  .desktop-nav button span {
+    position: static;
+    max-width: 80px;
+    overflow: visible;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
   }
 
   .desktop-nav.is-open button {
