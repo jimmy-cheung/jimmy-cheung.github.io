@@ -62,7 +62,7 @@ button,
 
 .desktop-nav {
   display: flex;
-  gap: 0;
+  gap: 3px;
   margin-left: 100px;
   padding: 5px;
   border: 1px solid rgba(82, 82, 91, .55);
@@ -98,7 +98,7 @@ button,
   position: absolute;
   z-index: -1;
   inset: 0;
-  width: 36px;
+  width: auto;
   border: 1px solid rgba(244, 244, 245, 0);
   border-radius: inherit;
   background: linear-gradient(180deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .045));
@@ -107,8 +107,7 @@ button,
   opacity: 0;
   pointer-events: none;
   transition:
-    width .52s cubic-bezier(.16, 1, .3, 1),
-    opacity .3s ease,
+    opacity .28s ease,
     border-color .3s ease,
     box-shadow .4s ease;
 }
@@ -121,18 +120,25 @@ button,
 
 .desktop-nav button span {
   position: absolute;
-  left: 28px;
-  top: 50%;
-  max-width: 0;
-  overflow: hidden;
+  z-index: 4;
+  top: calc(100% + 9px);
+  left: 50%;
+  width: max-content;
+  padding: 6px 9px;
+  border: 1px solid rgba(82, 82, 91, .75);
+  border-radius: 7px;
+  color: var(--white);
+  background: linear-gradient(180deg, #202023, #111112);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 8px 18px rgba(0, 0, 0, .45);
   white-space: nowrap;
+  visibility: hidden;
   opacity: 0;
-  transform: translate(-5px, -50%);
+  transform: translate(-50%, -4px);
   pointer-events: none;
   transition:
-    max-width .48s cubic-bezier(.16, 1, .3, 1),
-    opacity .35s ease .06s,
-    transform .48s cubic-bezier(.16, 1, .3, 1);
+    opacity .24s ease,
+    transform .32s cubic-bezier(.2, .8, .2, 1),
+    visibility 0s linear .24s;
 }
 
 .desktop-nav button:hover,
@@ -144,7 +150,6 @@ button,
 
 .desktop-nav button:hover::before,
 .desktop-nav button:focus-visible::before {
-  width: 98px;
   border-color: rgba(244, 244, 245, .16);
   opacity: 1;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 8px 20px rgba(0, 0, 0, .38), 0 0 18px rgba(244, 244, 245, .045);
@@ -152,9 +157,13 @@ button,
 
 .desktop-nav button:hover span,
 .desktop-nav button:focus-visible span {
-  max-width: 66px;
+  visibility: visible;
   opacity: 1;
-  transform: translate(1px, -50%);
+  transform: translate(-50%, 0);
+  transition:
+    opacity .3s ease .08s,
+    transform .38s cubic-bezier(.2, .8, .2, 1),
+    visibility 0s;
 }
 
 .desktop-nav button.active {
@@ -1036,7 +1045,14 @@ h2 span {
     position: static;
     max-width: 80px;
     overflow: visible;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    color: inherit;
+    background: transparent;
+    box-shadow: none;
     opacity: 1;
+    visibility: visible;
     transform: none;
     pointer-events: auto;
   }
