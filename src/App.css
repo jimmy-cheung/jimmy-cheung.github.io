@@ -91,7 +91,11 @@ button,
   font-size: 11px;
   font-weight: 500;
   letter-spacing: .01em;
-  transition: color .28s ease, transform .32s cubic-bezier(.2, .8, .2, 1);
+  transform-origin: center bottom;
+  transition:
+    color .28s ease,
+    transform .42s cubic-bezier(.2, .8, .2, 1),
+    filter .42s ease;
 }
 
 .desktop-nav button::before {
@@ -121,26 +125,50 @@ button,
 .desktop-nav button span {
   position: absolute;
   z-index: 4;
-  top: 50%;
-  left: calc(100% + 7px);
+  top: calc(100% + 10px);
+  left: 50%;
   width: max-content;
+  padding: 5px 9px;
+  border: 1px solid rgba(82, 82, 91, .75);
+  border-radius: 7px;
   color: var(--white);
+  background: linear-gradient(180deg, #202023, #111112);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 8px 18px rgba(0, 0, 0, .45);
   white-space: nowrap;
   visibility: hidden;
   opacity: 0;
-  transform: translate(-5px, -50%);
+  transform: translate(-50%, -4px);
   pointer-events: none;
   transition:
     opacity .22s ease,
-    transform .42s cubic-bezier(.2, .8, .2, 1),
+    transform .36s cubic-bezier(.2, .8, .2, 1),
     visibility 0s linear .22s;
+}
+
+.desktop-nav button:hover + button,
+.desktop-nav button:has(+ button:hover),
+.desktop-nav button:focus-visible + button,
+.desktop-nav button:has(+ button:focus-visible) {
+  z-index: 1;
+  color: var(--white);
+  filter: brightness(1.12);
+  transform: translateY(-2px) scale(1.14);
+}
+
+.desktop-nav button:hover + button + button,
+.desktop-nav button:has(+ button + button:hover),
+.desktop-nav button:focus-visible + button + button,
+.desktop-nav button:has(+ button + button:focus-visible) {
+  filter: brightness(1.06);
+  transform: translateY(-1px) scale(1.06);
 }
 
 .desktop-nav button:hover,
 .desktop-nav button:focus-visible {
   z-index: 2;
   color: var(--white);
-  transform: translateY(-1px);
+  filter: brightness(1.18);
+  transform: translateY(-5px) scale(1.38);
 }
 
 .desktop-nav button:hover::before,
@@ -154,7 +182,7 @@ button,
 .desktop-nav button:focus-visible span {
   visibility: visible;
   opacity: 1;
-  transform: translate(0, -50%);
+  transform: translate(-50%, 0);
   transition:
     opacity .28s ease .08s,
     transform .46s cubic-bezier(.2, .8, .2, 1),
@@ -1030,6 +1058,16 @@ h2 span {
     opacity: 0;
     transform: translateX(10px);
     transition: opacity .2s ease, transform .28s cubic-bezier(.22, 1, .36, 1), background-color .18s ease;
+  }
+
+  .desktop-nav button:hover,
+  .desktop-nav button:focus-visible,
+  .desktop-nav button:hover + button,
+  .desktop-nav button:has(+ button:hover),
+  .desktop-nav button:hover + button + button,
+  .desktop-nav button:has(+ button + button:hover) {
+    filter: none;
+    transform: none;
   }
 
   .desktop-nav button::before {
