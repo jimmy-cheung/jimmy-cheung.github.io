@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowUpRight, Copy, FolderKanban, House, Link2, Mail, Menu, Moon, NotebookPen, Sun, UserRound, X } from 'lucide-react'
 import { posts } from './posts'
@@ -76,13 +76,16 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const [isLightTheme, setIsLightTheme] = useState(() => document.documentElement.dataset.theme === 'light')
-  const [themeReveal, setThemeReveal] = useState<{ x: number; y: number; theme: 'dark' | 'light' } | null>(null)
+  const [themeReveal, setThemeReveal] = useState<{ x: number; y: number; theme: 'dark' | 'light'; coverColor: string } | null>(null)
+  const [isThemeTransitioning, setIsThemeTransitioning] = useState(false)
+  const themeTransitionInProgress = useRef(false)
   const [buildingYears, setBuildingYears] = useState(() => (Date.now() - buildingStart) / millisecondsPerYear)
 
   useEffect(() => {
     const timer = window.setInterval(() => {
+      if (themeTransitionInProgress.current) return
       setBuildingYears((Date.now() - buildingStart) / millisecondsPerYear)
-    }, 10)
+    }, 1000)
 
     return () => window.clearInterval(timer)
   }, [])
@@ -121,21 +124,34 @@ function App() {
 
   const toggleTheme = (event: React.MouseEvent<HTMLButtonElement>) => {
     const bounds = event.currentTarget.getBoundingClientRect()
+    if (themeTransitionInProgress.current) return
+
     const nextTheme = isLightTheme ? 'dark' : 'light'
+    const root = document.documentElement
+    themeTransitionInProgress.current = true
+    setIsThemeTransitioning(true)
     setThemeReveal({
       x: bounds.left + bounds.width / 2,
       y: bounds.top + bounds.height / 2,
       theme: nextTheme,
+      coverColor: isLightTheme ? '#fafaf8' : '#050505',
     })
     setIsLightTheme(nextTheme === 'light')
-    document.documentElement.dataset.theme = nextTheme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', nextTheme === 'light' ? '#f5f5f2' : '#050505')
+    root.dataset.theme = nextTheme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', nextTheme === 'light' ? '#fafaf8' : '#050505')
+
     try {
       window.localStorage.setItem('site-theme', nextTheme)
     } catch {
       // Theme remains active for this visit when storage is unavailable.
     }
-    window.setTimeout(() => setThemeReveal(null), 720)
+  }
+
+  const finishThemeTransition = (event: React.AnimationEvent<HTMLDivElement>) => {
+    if (event.target !== event.currentTarget) return
+    themeTransitionInProgress.current = false
+    setIsThemeTransitioning(false)
+    setThemeReveal(null)
   }
 
   const copyEmail = async () => {
@@ -153,8 +169,9 @@ function App() {
           style={{
             '--reveal-x': `${themeReveal.x}px`,
             '--reveal-y': `${themeReveal.y}px`,
-            '--reveal-color': themeReveal.theme === 'light' ? '#050505' : '#f5f5f2',
+            '--reveal-color': themeReveal.coverColor,
           } as React.CSSProperties}
+          onAnimationEnd={finishThemeTransition}
           aria-hidden="true"
         />
       )}
@@ -166,13 +183,12 @@ function App() {
           <button
             className={`theme-toggle ${isLightTheme ? 'is-light' : ''}`}
             onClick={toggleTheme}
+            disabled={isThemeTransitioning}
             aria-label={`Switch to ${isLightTheme ? 'dark' : 'light'} mode`}
             aria-pressed={isLightTheme}
             title={`Switch to ${isLightTheme ? 'dark' : 'light'} mode`}
           >
             <span className="theme-toggle-track" aria-hidden="true">
-              <Sun className="theme-icon theme-icon-sun" size={13} />
-              <Moon className="theme-icon theme-icon-moon" size={12} />
               <motion.span
                 className="theme-toggle-thumb"
                 animate={{ x: isLightTheme ? 22 : 0 }}
