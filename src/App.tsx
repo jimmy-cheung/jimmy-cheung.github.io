@@ -190,7 +190,7 @@ function App() {
           >
             <motion.span
               className="theme-toggle-icon"
-              animate={{ rotate: isLightTheme ? 0 : -180, scale: [.85, 1] }}
+              animate={{ scale: [.85, 1] }}
               transition={{ duration: .32, ease: 'easeInOut' }}
               aria-hidden="true"
             >
