@@ -1,3 +1,81 @@
+@property --black {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #050505;
+}
+
+@property --white {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f4f4f5;
+}
+
+@property --grey {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #a1a1aa;
+}
+
+@property --dim {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #66666f;
+}
+
+@property --line {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #27272a;
+}
+
+@property --panel {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #111113;
+}
+
+@property --header-bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(5, 5, 5, .82);
+}
+
+@property --header-border {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(63, 63, 70, .7);
+}
+
+@property --nav-border {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(82, 82, 91, .55);
+}
+
+@property --nav-top {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(28, 28, 31, .96);
+}
+
+@property --nav-bottom {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(11, 11, 12, .96);
+}
+
+@property --tooltip-top {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #202023;
+}
+
+@property --tooltip-bottom {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #111112;
+}
+
 :root {
   --black: #050505;
   --white: #f4f4f5;
@@ -5,12 +83,52 @@
   --dim: #66666f;
   --line: #27272a;
   --panel: #111113;
+  --header-bg: rgba(5, 5, 5, .82);
+  --header-border: rgba(63, 63, 70, .7);
+  --nav-border: rgba(82, 82, 91, .55);
+  --nav-top: rgba(28, 28, 31, .96);
+  --nav-bottom: rgba(11, 11, 12, .96);
+  --tooltip-top: #202023;
+  --tooltip-bottom: #111112;
+  color-scheme: dark;
+  transition:
+    --black .55s ease,
+    --white .55s ease,
+    --grey .55s ease,
+    --dim .55s ease,
+    --line .55s ease,
+    --panel .55s ease,
+    --header-bg .55s ease,
+    --header-border .55s ease,
+    --nav-border .55s ease,
+    --nav-top .55s ease,
+    --nav-bottom .55s ease,
+    --tooltip-top .55s ease,
+    --tooltip-bottom .55s ease;
+}
+
+:root[data-theme='light'] {
+  --black: #f5f5f2;
+  --white: #171719;
+  --grey: #5a5b60;
+  --dim: #777980;
+  --line: #deded9;
+  --panel: #ebebe7;
+  --header-bg: rgba(248, 248, 245, .88);
+  --header-border: rgba(39, 39, 42, .16);
+  --nav-border: rgba(39, 39, 42, .15);
+  --nav-top: rgba(255, 255, 255, .98);
+  --nav-bottom: rgba(238, 238, 235, .98);
+  --tooltip-top: #fff;
+  --tooltip-bottom: #f0f0ed;
+  color-scheme: light;
 }
 
 .site-shell {
   min-height: 100vh;
   color: var(--white);
   background-color: var(--black);
+  transition: background-color .55s ease, color .55s ease;
 }
 
 .site-header,
@@ -29,10 +147,11 @@ main,
   justify-content: space-between;
   min-height: 58px;
   padding: 0 18px;
-  border: 1px solid rgba(63, 63, 70, .7);
+  border: 1px solid var(--header-border);
   border-radius: 10px;
-  background: rgba(5, 5, 5, .82);
+  background: var(--header-bg);
   backdrop-filter: blur(14px);
+  transition: background-color .55s ease, border-color .55s ease;
 }
 
 button,
@@ -60,14 +179,100 @@ button,
   object-fit: cover;
 }
 
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--grey);
+  outline-offset: 3px;
+}
+
+.theme-toggle-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 52px;
+  height: 30px;
+  padding: 0 7px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: inherit;
+  background: rgba(127, 127, 127, .12);
+  transition: background-color .45s ease, border-color .45s ease, box-shadow .3s ease;
+}
+
+.theme-toggle:hover .theme-toggle-track {
+  box-shadow: 0 0 0 3px rgba(127, 127, 127, .1);
+}
+
+.theme-icon {
+  position: relative;
+  z-index: 0;
+  color: var(--dim);
+  transition: color .35s ease, opacity .35s ease;
+}
+
+.theme-toggle-thumb {
+  position: absolute;
+  z-index: 1;
+  top: 3px;
+  left: 3px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgba(127, 127, 127, .16);
+  border-radius: 50%;
+  color: var(--white);
+  background: var(--panel);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .12);
+  transition: background-color .45s ease, color .45s ease, border-color .45s ease;
+}
+
+.theme-thumb-icon {
+  display: grid;
+  place-items: center;
+}
+
+.theme-reveal {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  background: var(--black);
+  clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+  pointer-events: none;
+  animation: theme-reveal .68s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+@keyframes theme-reveal {
+  to {
+    clip-path: circle(150vmax at var(--reveal-x) var(--reveal-y));
+  }
+}
+
 .desktop-nav {
   display: flex;
   gap: 3px;
   margin-left: 100px;
   padding: 5px;
-  border: 1px solid rgba(82, 82, 91, .55);
+  border: 1px solid var(--nav-border);
   border-radius: 14px;
-  background: linear-gradient(180deg, rgba(28, 28, 31, .96), rgba(11, 11, 12, .96));
+  background: linear-gradient(180deg, var(--nav-top), var(--nav-bottom));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 12px 30px rgba(0, 0, 0, .42), 0 2px 5px rgba(0, 0, 0, .45);
 }
 
@@ -95,7 +300,8 @@ button,
   transition:
     color .28s ease,
     transform .42s cubic-bezier(.2, .8, .2, 1),
-    filter .42s ease;
+    filter .42s ease,
+    background-color .55s ease;
 }
 
 .desktop-nav button::before {
@@ -132,7 +338,7 @@ button,
   border: 1px solid rgba(82, 82, 91, .75);
   border-radius: 7px;
   color: var(--white);
-  background: linear-gradient(180deg, #202023, #111112);
+  background: linear-gradient(180deg, var(--tooltip-top), var(--tooltip-bottom));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 8px 18px rgba(0, 0, 0, .45);
   white-space: nowrap;
   visibility: hidden;
@@ -369,21 +575,27 @@ h2 span {
 }
 
 .home-current-project {
+  position: absolute;
+  z-index: 1;
+  top: 9%;
+  left: 50%;
   display: inline-flex;
   align-items: center;
   gap: 13px;
-  margin-top: 30px;
+  margin-top: 0;
   padding: 12px 15px;
   border: 1px solid var(--line);
   border-radius: 10px;
   color: var(--grey);
   background: linear-gradient(135deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .012));
   text-align: left;
+  white-space: nowrap;
+  transform: translateX(-50%);
   transition: border-color .2s ease-out, background-color .2s ease-out, transform .2s ease-out;
 }
 
 .home-current-project:hover {
-  transform: translateY(-2px);
+  transform: translate(-50%, -2px);
   border-color: rgba(244, 244, 245, .3);
   background-color: var(--panel);
 }
@@ -532,7 +744,7 @@ h2 span {
   position: relative;
   z-index: 2;
   clip-path: inset(0 0 52% 0);
-  color: #ffffff;
+  color: var(--white);
   text-shadow: 0 0 10px rgba(252, 238, 10, .28);
   animation-name: cyber-glitch-top;
 }
@@ -542,7 +754,7 @@ h2 span {
   z-index: 1;
   inset: 0;
   clip-path: inset(48% 0 0 0);
-  color: #ffffff;
+  color: var(--white);
   text-shadow: 0 0 10px rgba(252, 238, 10, .28);
   animation-name: cyber-glitch-bottom;
 }
@@ -1035,7 +1247,7 @@ h2 span {
 }
 
 .article-content p {
-  color: #b2b2ad;
+  color: var(--grey);
   font-size: 17px;
   line-height: 1.9;
 }
@@ -1105,6 +1317,18 @@ h2 span {
     top: 10px;
   }
 
+  .home-current-project {
+    position: static;
+    align-self: flex-start;
+    margin-top: 26px;
+    white-space: normal;
+    transform: none;
+  }
+
+  .home-current-project:hover {
+    transform: translateY(-2px);
+  }
+
   .menu-toggle {
     display: block;
     transition: transform .25s ease, color .25s ease;
@@ -1141,7 +1365,7 @@ h2 span {
     max-height: 290px;
     padding: 5px;
     border-color: var(--line);
-    background: rgba(10, 10, 11, .96);
+    background: var(--nav-bottom);
     box-shadow: 0 14px 30px rgba(0, 0, 0, .35);
     opacity: 1;
     pointer-events: auto;
@@ -1326,5 +1550,11 @@ h2 span {
     justify-content: center;
     gap: 10px;
     padding: 19px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-reveal {
+    animation-duration: .01ms;
   }
 }

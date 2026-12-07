@@ -2,13 +2,13 @@
 
 :root {
   font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  color: #f4f4f5;
-  background: #050505;
+  color: var(--white);
+  background: var(--black);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color-scheme: dark;
+  color-scheme: inherit;
 }
 
 * {
@@ -22,7 +22,7 @@ html {
 body {
   min-width: 320px;
   margin: 0;
-  background: #050505;
+  background: var(--black);
 }
 
 button,
@@ -36,6 +36,6 @@ a {
 }
 
 ::selection {
-  color: #050505;
-  background: #f4f4f5;
+  color: var(--black);
+  background: var(--white);
 }

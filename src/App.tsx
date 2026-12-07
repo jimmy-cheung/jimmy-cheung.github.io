@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, ArrowUpRight, Copy, FolderKanban, House, Link2, Mail, Menu, NotebookPen, UserRound, X } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Copy, FolderKanban, House, Link2, Mail, Menu, Moon, NotebookPen, Sun, UserRound, X } from 'lucide-react'
 import { posts } from './posts'
 import './App.css'
 
@@ -75,6 +75,8 @@ function App() {
   const [blogSlug, setBlogSlug] = useState<string | null>(getBlogSlugFromUrl)
   const [menuOpen, setMenuOpen] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [isLightTheme, setIsLightTheme] = useState(() => document.documentElement.dataset.theme === 'light')
+  const [themeReveal, setThemeReveal] = useState<{ x: number; y: number; theme: 'dark' | 'light' } | null>(null)
   const [buildingYears, setBuildingYears] = useState(() => (Date.now() - buildingStart) / millisecondsPerYear)
 
   useEffect(() => {
@@ -117,6 +119,25 @@ function App() {
 
   const activePost = posts.find((post) => post.slug === blogSlug)
 
+  const toggleTheme = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const nextTheme = isLightTheme ? 'dark' : 'light'
+    setThemeReveal({
+      x: bounds.left + bounds.width / 2,
+      y: bounds.top + bounds.height / 2,
+      theme: nextTheme,
+    })
+    setIsLightTheme(nextTheme === 'light')
+    document.documentElement.dataset.theme = nextTheme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', nextTheme === 'light' ? '#f5f5f2' : '#050505')
+    try {
+      window.localStorage.setItem('site-theme', nextTheme)
+    } catch {
+      // Theme remains active for this visit when storage is unavailable.
+    }
+    window.setTimeout(() => setThemeReveal(null), 720)
+  }
+
   const copyEmail = async () => {
     await navigator.clipboard.writeText('jimmyyycheung@gamil.com')
     setCopied(true)
@@ -125,10 +146,50 @@ function App() {
 
   return (
     <div className="site-shell">
+      {themeReveal && (
+        <div
+          key={`${themeReveal.theme}-${themeReveal.x}-${themeReveal.y}`}
+          className="theme-reveal"
+          style={{ '--reveal-x': `${themeReveal.x}px`, '--reveal-y': `${themeReveal.y}px` } as React.CSSProperties}
+          aria-hidden="true"
+        />
+      )}
       <header className="site-header">
-        <button className="wordmark" onClick={() => navigate('home')} aria-label="Go to home">
-          <img className="wordmark-avatar" src="/jimmy.jpg" alt="" />
-        </button>
+        <div className="header-brand">
+          <button className="wordmark" onClick={() => navigate('home')} aria-label="Go to home">
+            <img className="wordmark-avatar" src="/jimmy.jpg" alt="" />
+          </button>
+          <button
+            className={`theme-toggle ${isLightTheme ? 'is-light' : ''}`}
+            onClick={toggleTheme}
+            aria-label={`Switch to ${isLightTheme ? 'dark' : 'light'} mode`}
+            aria-pressed={isLightTheme}
+            title={`Switch to ${isLightTheme ? 'dark' : 'light'} mode`}
+          >
+            <span className="theme-toggle-track" aria-hidden="true">
+              <Sun className="theme-icon theme-icon-sun" size={13} />
+              <Moon className="theme-icon theme-icon-moon" size={12} />
+              <motion.span
+                className="theme-toggle-thumb"
+                animate={{ x: isLightTheme ? 22 : 0 }}
+                transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+              >
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={isLightTheme ? 'sun' : 'moon'}
+                    className="theme-thumb-icon"
+                    initial={{ opacity: 0, rotate: -70, scale: .65 }}
+                    animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                    exit={{ opacity: 0, rotate: 70, scale: .65 }}
+                    transition={{ duration: .2, ease: 'easeOut' }}
+                  >
+                    {isLightTheme ? <Sun size={13} /> : <Moon size={12} />}
+                  </motion.span>
+                </AnimatePresence>
+              </motion.span>
+            </span>
+          </button>
+        </div>
         <nav className={`desktop-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Primary navigation">
           {pages.map((item) => {
             const PageIcon = pageIcons[item.id]
@@ -166,8 +227,6 @@ function App() {
                     <motion.span variants={fade}>hi,i&apos;m</motion.span>
                     <motion.span variants={fade}>Jimmy</motion.span>
                   </motion.h1>
-                  <p className="home-note">putting a dent in the universe. i'm a 16 years old developer and entrepreneur. learning and building.</p>
-                  <button className="page-link" onClick={() => navigate('about')}>More about me <ArrowUpRight size={15} /></button>
                   <button className="home-current-project" onClick={() => navigate('projects')}>
                     <span className="project-live-dot" />
                     <span className="home-project-copy">
@@ -177,6 +236,8 @@ function App() {
                     </span>
                     <ArrowUpRight size={15} />
                   </button>
+                  <p className="home-note">putting a dent in the universe. i'm a 16 years old developer and entrepreneur. learning and building.</p>
+                  <button className="page-link" onClick={() => navigate('about')}>More about me <ArrowUpRight size={15} /></button>
                   <p className="building-timer">
                     Building for <span>{buildingYears.toFixed(13)}</span> years
                   </p>
