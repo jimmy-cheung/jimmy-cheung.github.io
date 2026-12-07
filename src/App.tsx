@@ -188,26 +188,14 @@ function App() {
             aria-pressed={isLightTheme}
             title={`Switch to ${isLightTheme ? 'dark' : 'light'} mode`}
           >
-            <span className="theme-toggle-track" aria-hidden="true">
-              <motion.span
-                className="theme-toggle-thumb"
-                animate={{ x: isLightTheme ? 22 : 0 }}
-                transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-              >
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={isLightTheme ? 'sun' : 'moon'}
-                    className="theme-thumb-icon"
-                    initial={{ opacity: 0, rotate: -70, scale: .65 }}
-                    animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                    exit={{ opacity: 0, rotate: 70, scale: .65 }}
-                    transition={{ duration: .2, ease: 'easeOut' }}
-                  >
-                    {isLightTheme ? <Sun size={13} /> : <Moon size={12} />}
-                  </motion.span>
-                </AnimatePresence>
-              </motion.span>
-            </span>
+            <motion.span
+              className="theme-toggle-icon"
+              animate={{ rotate: isLightTheme ? 0 : -180, scale: [.85, 1] }}
+              transition={{ duration: .32, ease: 'easeInOut' }}
+              aria-hidden="true"
+            >
+              {isLightTheme ? <Sun size={17} /> : <Moon size={16} />}
+            </motion.span>
           </button>
         </div>
         <nav className={`desktop-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Primary navigation">
