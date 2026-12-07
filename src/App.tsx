@@ -23,8 +23,25 @@ const pageIcons = {
 }
 
 const projects = [
-  { year: '2027', name: 'Bloom App', type: 'Swift Student Challenge' },
-  { year: '2026', name: 'Soark App', type: 'Project planning · prev' },
+  {
+    year: 'NOW',
+    name: 'Locix',
+    type: 'Native macOS · Local AI',
+    status: 'BUILDING IN PUBLIC 🚧',
+    description: 'A native macOS notebook powered by SwiftUI and local Ollama. Zero cloud, zero Docker, built for a private second brain.',
+  },
+  {
+    year: '2027',
+    name: 'Bloom App',
+    type: 'Swift Student Challenge',
+    description: '',
+  },
+  {
+    year: '2026',
+    name: 'Soark App',
+    type: 'Project planning · prev',
+    description: '',
+  },
 ]
 
 const buildingStart = new Date(2024, 6, 1).getTime()
@@ -151,6 +168,15 @@ function App() {
                   </motion.h1>
                   <p className="home-note">putting a dent in the universe. i'm a 16 years old developer and entrepreneur. learning and building.</p>
                   <button className="page-link" onClick={() => navigate('about')}>More about me <ArrowUpRight size={15} /></button>
+                  <button className="home-current-project" onClick={() => navigate('projects')}>
+                    <span className="project-live-dot" />
+                    <span className="home-project-copy">
+                      <span className="home-project-label">CURRENTLY BUILDING</span>
+                      <strong>Locix</strong>
+                      <span>Private, local-first AI for macOS</span>
+                    </span>
+                    <ArrowUpRight size={15} />
+                  </button>
                   <p className="building-timer">
                     Building for <span>{buildingYears.toFixed(13)}</span> years
                   </p>
@@ -174,7 +200,7 @@ function App() {
                   </div>
                   <div className="about-block about-building">
                     <p className="subheading">Currently building:</p>
-                    <p><strong>SSC 2027</strong> — Pushing my technical limits to ship something real.</p>
+                    <p><strong>Locix</strong> — A native macOS notebook powered by SwiftUI and local Ollama. Zero cloud, zero Docker, and built for a private second brain.</p>
                     <p className="subheading">previous:</p>
                     <p><strong>Soark App</strong> — A project planning app that turns overwhelming chaos into clear, actionable steps.</p>
                   </div>
@@ -194,13 +220,19 @@ function App() {
                 <h2>Things I&apos;m<br /><span>building.</span></h2>
                 <div className="project-list">
                   {projects.map((project, index) => (
-                    <button className="project-row" key={project.name}>
+                    <article className={`project-row${project.name === 'Locix' ? ' project-featured' : ''}`} key={project.name}>
                       <span className="project-number">0{index + 1}</span>
-                      <span className="project-name">{project.name}</span>
+                      <div className="project-info">
+                        <div className="project-title-line">
+                          <span className="project-name">{project.name}</span>
+                          {project.name === 'Locix' && <span className="project-status"><i />{project.status}</span>}
+                        </div>
+                        {project.description && <span className="project-description">{project.description}</span>}
+                      </div>
                       <span className="project-type">{project.type}</span>
                       <span className="project-year">{project.year}</span>
                       <ArrowUpRight className="project-arrow" size={17} />
-                    </button>
+                    </article>
                   ))}
                 </div>
                 <p className="coming-soon">More projects coming soon.</p>
