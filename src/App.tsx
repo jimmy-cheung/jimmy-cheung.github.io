@@ -150,7 +150,11 @@ function App() {
         <div
           key={`${themeReveal.theme}-${themeReveal.x}-${themeReveal.y}`}
           className="theme-reveal"
-          style={{ '--reveal-x': `${themeReveal.x}px`, '--reveal-y': `${themeReveal.y}px` } as React.CSSProperties}
+          style={{
+            '--reveal-x': `${themeReveal.x}px`,
+            '--reveal-y': `${themeReveal.y}px`,
+            '--reveal-color': themeReveal.theme === 'light' ? '#050505' : '#f5f5f2',
+          } as React.CSSProperties}
           aria-hidden="true"
         />
       )}
