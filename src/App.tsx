@@ -25,7 +25,7 @@ const pageIcons = {
 const projects = [
   {
     year: 'NOW',
-    name: 'Locix',
+    name: 'Nucleus',
     type: 'Native macOS · Local AI',
     status: 'BUILDING IN PUBLIC 🚧',
     description: 'A native macOS notebook powered by SwiftUI and local Ollama. Zero cloud, zero Docker, built for a private second brain.',
@@ -239,7 +239,7 @@ function App() {
                     <span className="project-live-dot" />
                     <span className="home-project-copy">
                       <span className="home-project-label">CURRENTLY BUILDING</span>
-                      <strong>Locix</strong>
+                      <strong>Nucleus</strong>
                       <span>Private, local-first AI for macOS</span>
                     </span>
                     <ArrowUpRight size={15} />
@@ -269,7 +269,7 @@ function App() {
                   </div>
                   <div className="about-block about-building">
                     <p className="subheading">Currently building:</p>
-                    <p><strong>Locix</strong> — A native macOS notebook powered by SwiftUI and local Ollama. Zero cloud, zero Docker, and built for a private second brain.</p>
+                    <p><strong>Nucleus</strong> — A native macOS notebook powered by SwiftUI and local Ollama. Zero cloud, zero Docker, and built for a private second brain.</p>
                     <p className="subheading">previous:</p>
                     <p><strong>Soark App</strong> — A project planning app that turns overwhelming chaos into clear, actionable steps.</p>
                   </div>
@@ -289,12 +289,12 @@ function App() {
                 <h2>Things I&apos;m<br /><span>building.</span></h2>
                 <div className="project-list">
                   {projects.map((project, index) => (
-                    <article className={`project-row${project.name === 'Locix' ? ' project-featured' : ''}`} key={project.name}>
+                    <article className={`project-row${project.name === 'Nucleus' ? ' project-featured' : ''}`} key={project.name}>
                       <span className="project-number">0{index + 1}</span>
                       <div className="project-info">
                         <div className="project-title-line">
                           <span className="project-name">{project.name}</span>
-                          {project.name === 'Locix' && <span className="project-status"><i />{project.status}</span>}
+                          {project.name === 'Nucleus' && <span className="project-status"><i />{project.status}</span>}
                         </div>
                         {project.description && <span className="project-description">{project.description}</span>}
                       </div>

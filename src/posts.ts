@@ -9,16 +9,16 @@ export type BlogPost = {
 
 export const posts: BlogPost[] = [
   {
-    slug: 'building-locix',
-    title: 'Building Locix: a private AI notebook for Mac',
+    slug: 'building-nucleus',
+    title: 'Building Nucleus: a private AI notebook for Mac',
     date: 'Dec 8, 2026',
-    summary: 'I’m building Locix, a native macOS alternative to NotebookLM that keeps your AI notebook on your own Mac.',
+    summary: 'I’m building Nucleus, a native macOS alternative to NotebookLM that keeps your AI notebook on your own Mac.',
     tags: ['BUILDING IN PUBLIC', 'MACOS', 'AI'],
     content: [
-      'I’ve started building Locix: a local-first notebook for Mac. The idea is simple: make something in the spirit of Google’s NotebookLM, but native to macOS and designed to keep your work on your own machine.',
-      'Locix is being built with SwiftUI and local Ollama models. My goal is to make it useful for collecting notes and working with your own material without sending it to a cloud service. No cloud, no Docker, and no complicated setup should be part of the experience.',
-      'Privacy is the reason I’m exploring this. Notes can hold personal thoughts, rough ideas, and information you would rather not hand over to another service. I want Locix to feel like a capable AI notebook while keeping that data local.',
-      'It’s still early, and there’s plenty to figure out. I’m building Locix in public and will share what works, what doesn’t, and what I learn along the way. This is the beginning, not a launch announcement.',
+      'I’ve started building Nucleus: a local-first notebook for Mac. The idea is simple: make something in the spirit of Google’s NotebookLM, but native to macOS and designed to keep your work on your own machine.',
+      'Nucleus is being built with SwiftUI and local Ollama models. My goal is to make it useful for collecting notes and working with your own material without sending it to a cloud service. No cloud, no Docker, and no complicated setup should be part of the experience.',
+      'Privacy is the reason I’m exploring this. Notes can hold personal thoughts, rough ideas, and information you would rather not hand over to another service. I want Nucleus to feel like a capable AI notebook while keeping that data local.',
+      'It’s still early, and there’s plenty to figure out. I’m building Nucleus in public and will share what works, what doesn’t, and what I learn along the way. This is the beginning, not a launch announcement.',
       'More soon.',
     ],
   },
